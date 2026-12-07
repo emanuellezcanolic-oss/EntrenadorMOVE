@@ -872,6 +872,28 @@ tr:hover td{background:var(--s2)}
 </div>
 
 <script>
+/* Chart.js viene de un CDN. Sin internet no carga y "Control de Carga" se
+   caía con "Chart is not defined". Este reemplazo deja la app funcionando:
+   muestra un aviso en lugar del gráfico. */
+if(typeof Chart==="undefined"){
+  window.Chart=function(lienzo){
+    try{
+      const c=(lienzo&&lienzo.canvas)?lienzo.canvas:lienzo;
+      if(c&&c.parentNode){
+        c.style.display="none";
+        if(!c.parentNode.querySelector(".sinchart")){
+          const d=document.createElement("div");
+          d.className="sinchart";
+          d.style.cssText="display:flex;align-items:center;justify-content:center;min-height:120px;height:100%;color:var(--tx3);font-size:12px;text-align:center;padding:14px";
+          d.textContent="El gráfico necesita conexión a internet. Los datos están guardados igual.";
+          c.parentNode.appendChild(d);
+        }
+      }
+    }catch{}
+    return {destroy(){},update(){},resize(){},data:{},options:{}};
+  };
+}
+
 // ============================================================
 // USERS
 // ============================================================
@@ -1263,7 +1285,7 @@ function loadAtlData(){
 // No reproduce texto de los libros; resume principios para fundamentar los planes.
 /* Se sube en cada publicación. Sirve para saber de un vistazo si el navegador
    está mostrando una versión vieja cacheada en vez de la recién publicada. */
-const APP_VERSION="2026-10-22 · v24";
+const APP_VERSION="2026-12-07 · v25";
 document.addEventListener("DOMContentLoaded",()=>{
   const e=document.getElementById("appVer");
   if(e)e.textContent="v "+APP_VERSION;

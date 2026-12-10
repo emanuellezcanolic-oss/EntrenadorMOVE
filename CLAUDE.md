@@ -34,6 +34,19 @@ es programador: explicale el *qué* y el *por qué*, no el detalle del código.
    `⬇️ Exportar DB`, te pasa el JSON, vos devolvés otro JSON y él usa
    `⬆️ Importar DB`.
 4. **Confirmá antes de mergear a `main`**, porque eso publica en vivo.
+5. **Alcance: solo la parte al aire libre (caminar, trotar, pedalear, nadar y,
+   en deportes de cancha, carrera con aceleraciones y cambios de dirección).
+   NUNCA ejercicios de gimnasio ni de fuerza** (sentadillas, estocadas, peso
+   muerto, press, zona media, pliometría, circuitos de fuerza), ni livianos ni con
+   el peso del cuerpo. Los socios de PulsoMOVE ya entrenan fuerza en el gimnasio
+   y, si no, el club tiene otra aplicación para planificarla. Vale para el
+   generador con IA, la biblioteca de planes y el plan del club. En el generador
+   está `REGLA_ALCANCE` (escrita en positivo) y `soloOutdoor()`/`GIMNASIO`, que
+   reemplaza en código cualquier sesión de gimnasio que el modelo escriba.
+6. **La actividad principal manda.** Si es caminata/trekking, el plan no lleva
+   trote ni carrera (se varía por tiempo, ritmo, pendiente, pasos y días con meta
+   de pasos); solo se trota si el profe lo suma en «También hace» o en un segundo
+   deporte. Lo mismo para bici y natación.
 
 ---
 
@@ -328,8 +341,8 @@ Por orden de importancia:
 3. **Modo `evolucionar`**: solo ve los primeros 600 caracteres del plan anterior
    (líneas ~1529 y ~1687) y descarta `sem`, `dias`, `notas`, `obj` y `mon`.
 4. **Modo `cambio`**: dice "Redesenhá" (portugués) y no mira el plan anterior.
-5. **Falta trabajo de fuerza** en los planes de resistencia, pese a estar en las
-   bibliotecas: no está en el FORMATO ni en la cuenta `semanas × días`.
+5. ~~Falta trabajo de fuerza~~ **Descartado a propósito**: la fuerza no va en estos
+   planes (ver regla dura 5).
 6. **Deportes de campo**: `FIELD_SPORTS` incluye tenis, pádel y vóley, pero todo
    el bloque está escrito para fútbol: a un plan de pádel le salían "pases de
    fútbol". `bloqueContexto()` tapa lo peor (ya no manda juego reducido a quien
